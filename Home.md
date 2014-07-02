@@ -3,33 +3,33 @@ Welcome to the OrientDB-ETL module. By using this module you can easily move dat
 Example to import any of [DBPedia](http://wiki.dbpedia.org/DBpediaAsTables) file:
 ```json
 {
-  config: {
-    verbose: true,
-    fileDirectory: "/temp/databases/dbpedia_csv/",
-    fileName: "Person.csv.gz"
+  "config": {
+    "verbose": true,
+    "fileDirectory": "/temp/databases/dbpedia_csv/",
+    "fileName": "Person.csv.gz"
   },
-  begin: [
-   { let: { name: "$filePath",  value: "$fileDirectory.append( $fileName )"} },
-   { let: { name: "$className", value: "$fileName.substring( 0, $fileName.indexOf('.') )"} }
+  "begin": [
+   { "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} },
+   { "let": { "name": "$className", "value": "$fileName.substring( 0, $fileName.indexOf(".") )"} }
   ],
-  extractor : {
-    line: { path: "$filePath", lock : true }
+  "extractor" : {
+    "line": { "path": "$filePath", "lock" : true }
   },
-  transformers : [
-   { csv: { separator: ",", nullValue: "NULL", skipFrom: 1, skipTo: 3 } },
-   { merge: { joinFieldName:"URI", lookup:"V.URI" } },
-   { vertex: { class: "$className"} }
+  "transformers" : [
+   { "csv": { "separator": ",", "nullValue": "NULL", "skipFrom": 1, "skipTo": 3 } },
+   { "merge": { "joinFieldName":"URI", "lookup":"V.URI" } },
+   { "vertex": { "class": "$className"} }
   ],
-  loader : {
-    orientdb: {
-      dbURL: "plocal:/temp/databases/dbpedia",
-      dbUser: "admin",
-      dbPassword: "admin",
-      dbAutoCreate: true,
-      tx: false,
-      batchCommit: 1000,
-      dbType: "graph",
-      indexes: [{class:"V", fields:["URI:string"], type:"UNIQUE" }]
+  "loader" : {
+    "orientdb": {
+      "dbURL": "plocal:/temp/databases/dbpedia",
+      "dbUser": "admin",
+      "dbPassword": "admin",
+      "dbAutoCreate": true,
+      "tx": false,
+      "batchCommit": 1000,
+      "dbType": "graph",
+      "indexes": [{"class":"V", "fields":["URI:string"], "type":"UNIQUE" }]
     }
   }
 }
