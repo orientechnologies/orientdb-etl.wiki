@@ -4,7 +4,7 @@ Available Transformers
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[CSV](Transformer#CSV)|[MERGE](Transformer#MERGE)|[VERTEX](Transformer#VERTEX)| |
+|[CSV](Transformer#csv)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)| |
 
 
 ### CSV
