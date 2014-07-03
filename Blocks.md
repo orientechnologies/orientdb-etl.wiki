@@ -6,10 +6,10 @@ Assigns variable in the ETL process context.
 - Component name: **let**
 
 #### Syntax
-| Parameter | Description | Mandatory | Default value |
-|-----------|-------------|-----------|-----------|
-|name|Variable name. Doesn't matter if has the $ as prefix, it will be stored without it|true|-|
-|value|Value to assign|true|-|
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|name|Variable name. Doesn't matter if has the $ as prefix, it will be stored without it|string|true|-|
+|value|Value to assign|any|true|-|
 
 #### Example
 Concats the $fileName variable to $fileDirectory to create the new variable $filePath:
@@ -26,8 +26,8 @@ Execute a snippet of code in any of the JVM supported languages. Default is Java
 #### Syntax
 | Parameter | Description | Mandatory | Default value |
 |-----------|-------------|-----------|-----------|
-|language|Programming language used|false|Javascript|
-|code|Code to execute|true|-|
+|language|Programming language used|string|false|Javascript|
+|code|Code to execute|string|true|-|
 
 #### Example
 
