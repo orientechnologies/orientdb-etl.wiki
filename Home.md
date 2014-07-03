@@ -1,4 +1,22 @@
-Welcome to the OrientDB-ETL module. By using this module you can easily move data from and to OrientDB.
+Welcome to the OrientDB-ETL module. By using this module you can easily move data from and to OrientDB by executing an [ETL process](http://en.wikipedia.org/wiki/Extract,_transform,_load). OrientDB ETL is based on the following principles:
+- one [configuration file](Configuration-File) in [JSON](http://en.wikipedia.org/wiki/JSON) format
+- one [[Extractor]] is allowed to extract data from a source
+- one [[Loader]] is allowed to load data to a destintion
+- multiple [Transformers](Transformer) that transform data in pipeline. They receive something in input, do something, return something as output that will be processed as input by the next component
+
+## How ETL works
+```
+EXTRACTOR => TRANSFORMERS[] => LOADER
+```
+Example:
+```
++----------------+-----------------------+-----------+
+|   EXTRACTOR    | TRANSFORMERS pipeline |  LOADER   |
++----------------+-----------------------+-----------+
+|    FILE       ==>  CSV->FIELD->MERGE  ==> OrientDB |
++----------------+-----------------------+-----------+
+```
+
 
 ## Installation
 Starting from OrientDB v2.0 the ETL module will be distributed in bundle with the official release. If you want to use it, then follow these steps:
