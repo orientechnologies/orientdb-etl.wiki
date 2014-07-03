@@ -2,7 +2,7 @@
 
 ## OrientDB Loader
 - Component name: **orientdb**
-- Input accepted: ODocument and OrientVertex classes
+- Accepted input classes: [**ODocument**, **OrientVertex**]
 
 ### Syntax
 | Parameter | Description | Mandatory | Default value |
