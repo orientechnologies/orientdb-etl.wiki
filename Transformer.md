@@ -5,7 +5,7 @@ Available Transformers
 |  |  |  |  |
 |-----|-----|-----|-----|
 |[CSV](Transformer#csv)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|[SKIP](Transformer#skip) |
-|[CODE](Transformer#code) 
+|[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|
 
 
 ### CSV
@@ -70,6 +70,26 @@ Transform the ODocument in a Vertex setting as class the value of "$className" v
 { "vertex": { "class": "$className"} }
 ```
 
+### EDGE
+Transform a JOIN value in one or more EDGEs between current vertex and all the vertices returned by the lookup. Lookup can be a lookup against an index or a SELECT query.
+
+- Component name: **EDGE**
+- Supported inputs types: [**ODocument**, **OrientVertex**]
+- Output: **OrientVertex**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|joinFieldName|Field name where the join value is saved|string|true|-|
+|class|Edge's class name|string|false|'E'|
+|lookup|Can be the index name where to execute the lookup, or a SELECT query|string|true|-|
+|unresolvedLinkAction|Action to execute in case the JOIN hasn't been resolved. Actions can be: 'NOTHING' (do nothing), CREATE (create a OrientVertex setting as primary key the join value), WARNING (increment warnings), ERROR (increment errors), HALT (interrupt the process), SKIP (skip current row).|string|false|NOTHING|
+
+#### Example
+Creates an EDGE from the current vertex, with class "Parent", to all the vertices returned by the lookup on "D.inode" index with the value contained in the field "inode_parent" of the input's vertex:
+```json
+{ "edge": { "class": "Parent", "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
+```
 
 ### SKIP
 Skip an execution in pipeline if the condition in "expression" field is true.
@@ -109,4 +129,27 @@ Displays current record and returns the parent.
 { "code": { "language": "Javascript",
             "code": "print('Current record: ' + record); record.field('parent');"} 
 }
+```
+
+
+### LINK
+Transform a JOIN value in LINK in current record with the result of the lookup. Lookup can be a lookup against an index or a SELECT query.
+
+- Component name: **link**
+- Supported inputs types: [**ODocument**, **OrientVertex**]
+- Output: **ODocument**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|joinFieldName|Field name where the join value is saved|string|true|-|
+|linkFieldName|Field name containing the link to set|string|true|-|
+|linkFieldType|Type of link between: LINK, LINKSET and LINKLIST|string|true|-|
+|lookup|Can be the index name where to execute the lookup, or a SELECT query|string|true|-|
+|unresolvedLinkAction|Action to execute in case the JOIN hasn't been resolved. Actions can be: 'NOTHING' (do nothing), CREATE (create a ODocument setting as primary key the join value), WARNING (increment warnings), ERROR (increment errors), HALT (interrupt the process), SKIP (skip current row).|string|false|NOTHING|
+
+#### Example
+Transform a JOIN value in LINK in current record (set as "parent" of type LINK) with the result of the lookup on index "D.inode" with the value contained in the field "inode_parent" of the input's document:
+```json
+{ link: { linkFieldName: "parent", linkFieldType: "LINK", joinFieldName: "inode_parent", lookup:"D.inode", unresolvedLinkAction:"CREATE"} }
 ```
