@@ -11,7 +11,7 @@ Component name: **orientdb**
 |tx|Use [transactions](https://github.com/orientechnologies/orientdb/wiki/Transaction) or not|false|false|
 |batchCommit|With [transactions](https://github.com/orientechnologies/orientdb/wiki/Transaction) enabled, commit every X entries. Use this to avoid having one huge transaction in memory|false|0|
 |dbType|Database type, between 'graph' or 'document'|false|document|
-|indexes|Contains the indexes used on ETL process. Before starting any declared index not present in database will be created automatically. |false|-|
+|indexes|Contains the indexes used on ETL process. Before starting any declared index not present in database will be created automatically. Index configuration must have "type", "class" and "fields"|false|-|
 
 ### Example
 Below an example of configuration to load in a OrientDB database called "dbpedia" in directory "/temp/databases" open using "plocal" protocol and used as "graph". The loading is transactional and commits the transaction every 1,000 inserts. To lookup vertices has been create the index against the property string "URI" in base vertex "V" class. The index is unique.
