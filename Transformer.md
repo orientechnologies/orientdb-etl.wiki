@@ -29,7 +29,8 @@ Assigns variable in the ETL process context.
 #### Example
 Transforms a row in CSV (as ODocument), using comma as separator, considering "NULL" as null value and skipping the rows 2-4:
 ```json
-{ "csv": { "separator": ",", "nullValue": "NULL", "skipFrom": 1, "skipTo": 3 } }
+{ "csv": { "separator": ",", "nullValue": "NULL",
+           "skipFrom": 1, "skipTo": 3 } }
 ```
 
 ### MERGE
@@ -88,7 +89,8 @@ Transform a JOIN value in one or more EDGEs between current vertex and all the v
 #### Example
 Creates an EDGE from the current vertex, with class "Parent", to all the vertices returned by the lookup on "D.inode" index with the value contained in the field "inode_parent" of the input's vertex:
 ```json
-{ "edge": { "class": "Parent", "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
+{ "edge": { "class": "Parent", "joinFieldName": "inode_parent",
+            "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
 ```
 
 ### SKIP
@@ -151,5 +153,6 @@ Transform a JOIN value in LINK in current record with the result of the lookup. 
 #### Example
 Transform a JOIN value in LINK in current record (set as "parent" of type LINK) with the result of the lookup on index "D.inode" with the value contained in the field "inode_parent" of the input's document:
 ```json
-{ "link": { "linkFieldName": "parent", "linkFieldType": "LINK", "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
+{ "link": { "linkFieldName": "parent", "linkFieldType": "LINK",
+            "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
 ```
