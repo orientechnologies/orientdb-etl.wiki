@@ -1,0 +1,68 @@
+One of the most important OrientDB-ETL module features is the simplicity to configure complex ETL processed, just by working to a single [JSON](http://en.wikipedia.org/wiki/JSON) file.
+
+The Configuration file is divided in the following sections:
+- *config*, to manage all the settings and context's variables used by any component of the process
+- *begin*, as a list of [Blocks](Block) to execute in order. This section is executed when the process begins
+- *extractor*, contains the [[Extractor]] configuration
+- *transformers*, contains the list of [Transformers](Transformer) configuration to execute in pipeline
+- *loader*, contains the [[Loader]] configuration
+- *end*, as a list of [Blocks](Block) to execute in order. This section is executed when the process is finished
+
+## Syntax
+```
+{
+  "config": {
+    <name>: <value>
+  },
+  "begin": [
+    { <block-name>: { <configuration> } }
+  ],
+  "extractor" : {
+    { <extractor-name>: { <configuration> } }
+  },
+  "transformers" : [
+    { <transformer-name>: { <configuration> } }
+  ],
+  "loader" : { <loader-name>: { <configuration> } },
+  "end": [
+   { <block-name>: { <configuration> } }
+  ]
+}
+```
+
+Example:
+
+```json
+{
+  "config": {
+    "verbose": true,
+    "fileDirectory": "/temp/databases/dbpedia_csv/",
+    "fileName": "Person.csv.gz"
+  },
+  "begin": [
+   { "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} },
+   { "let": { "name": "$className", "value": "$fileName.substring( 0, $fileName.indexOf(".") )"} }
+  ],
+  "extractor" : {
+    "line": { "path": "$filePath", "lock" : true }
+  },
+  "transformers" : [
+   { "csv": { "separator": ",", "nullValue": "NULL", "skipFrom": 1, "skipTo": 3 } },
+   { "merge": { "joinFieldName":"URI", "lookup":"V.URI" } },
+   { "vertex": { "class": "$className"} }
+  ],
+  "loader" : {
+    "orientdb": {
+      "dbURL": "plocal:/temp/databases/dbpedia",
+      "dbUser": "admin",
+      "dbPassword": "admin",
+      "dbAutoCreate": true,
+      "tx": false,
+      "batchCommit": 1000,
+      "dbType": "graph",
+      "indexes": [{"class":"V", "fields":["URI:string"], "type":"UNIQUE" }]
+    }
+  }
+}
+
+```
