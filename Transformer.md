@@ -5,6 +5,7 @@ Available Transformers
 |  |  |  |  |
 |-----|-----|-----|-----|
 |[CSV](Transformer#csv)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|[SKIP](Transformer#skip) |
+|[CODE](Transformer#code) 
 
 
 ### CSV
