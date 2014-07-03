@@ -1,12 +1,12 @@
 One of the most important OrientDB-ETL module features is the simplicity to configure complex ETL processed, just by working to a single [JSON](http://en.wikipedia.org/wiki/JSON) file.
 
 The Configuration file is divided in the following sections:
-- *config*, to manage all the settings and context's variables used by any component of the process
-- *begin*, as a list of [Blocks](Block) to execute in order. This section is executed when the process begins
-- *extractor*, contains the [[Extractor]] configuration
-- *transformers*, contains the list of [Transformers](Transformer) configuration to execute in pipeline
-- *loader*, contains the [[Loader]] configuration
-- *end*, as a list of [Blocks](Block) to execute in order. This section is executed when the process is finished
+- **config**, to manage all the settings and context's variables used by any component of the process
+- **begin**, as a list of [Blocks](Block) to execute in order. This section is executed when the process begins
+- **extractor**, contains the [[Extractor]] configuration
+- **transformers**, contains the list of [Transformers](Transformer) configuration to execute in pipeline
+- **loader**, contains the [[Loader]] configuration
+- **end**, as a list of [Blocks](Block) to execute in order. This section is executed when the process is finished
 
 ## Syntax
 ```
