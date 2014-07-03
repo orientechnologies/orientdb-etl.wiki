@@ -1,10 +1,12 @@
 **Loader** components are the last part of the ETL process responsible of the saving of records.
 
-## OrientDB Loader
+### OrientDB
+Loads record and vertices into a OrientDB database.
+
 - Component name: **orientdb**
 - Accepted input classes: [**ODocument**, **OrientVertex**]
 
-### Syntax
+#### Syntax
 | Parameter | Description | Mandatory | Default value |
 |-----------|-------------|-----------|-----------|
 |dbURL|Database URL|true|-|
@@ -16,7 +18,7 @@
 |dbType|Database type, between 'graph' or 'document'|false|document|
 |indexes|Contains the indexes used on ETL process. Before starting any declared index not present in database will be created automatically. Index configuration must have "type", "class" and "fields"|false|-|
 
-### Example
+#### Example
 Below an example of configuration to load in a OrientDB database called "dbpedia" in directory "/temp/databases" open using "plocal" protocol and used as "graph". The loading is transactional and commits the transaction every 1,000 inserts. To lookup vertices has been create the index against the property string "URI" in base vertex "V" class. The index is unique.
 
 ```json
