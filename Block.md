@@ -1,4 +1,4 @@
-**Blocks** components execute operations.
+**Block** components execute operations.
 
 ### LET
 Assigns variable in the ETL process context.
