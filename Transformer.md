@@ -1,6 +1,6 @@
 Transformer components are executed in pipeline and transform an received input returning an output. 
 
-Available Transformers
+## Available Transformers
 
 |  |  |  |  |
 |-----|-----|-----|-----|
