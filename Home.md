@@ -1,37 +1,28 @@
 Welcome to the OrientDB-ETL module. By using this module you can easily move data from and to OrientDB.
 
-Example to import any of [DBPedia](http://wiki.dbpedia.org/DBpediaAsTables) file:
+Examples:
+- [Import DBPedia](Import-from-DBPedia)
+
 ```json
 {
   "config": {
-    "verbose": true,
-    "fileDirectory": "/temp/databases/dbpedia_csv/",
-    "fileName": "Person.csv.gz"
+    <name>: <value>
   },
   "begin": [
-   { "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} },
-   { "let": { "name": "$className", "value": "$fileName.substring( 0, $fileName.indexOf(".") )"} }
+    { <block-name>: { <configuration> } }
   ],
   "extractor" : {
-    "line": { "path": "$filePath", "lock" : true }
+    { <extractor-name>: { <configuration> } }
   },
   "transformers" : [
-   { "csv": { "separator": ",", "nullValue": "NULL", "skipFrom": 1, "skipTo": 3 } },
-   { "merge": { "joinFieldName":"URI", "lookup":"V.URI" } },
-   { "vertex": { "class": "$className"} }
+    { <transformer-name>: { <configuration> } }
   ],
   "loader" : {
-    "orientdb": {
-      "dbURL": "plocal:/temp/databases/dbpedia",
-      "dbUser": "admin",
-      "dbPassword": "admin",
-      "dbAutoCreate": true,
-      "tx": false,
-      "batchCommit": 1000,
-      "dbType": "graph",
-      "indexes": [{"class":"V", "fields":["URI:string"], "type":"UNIQUE" }]
-    }
-  }
+    <loader-name>: { <configuration> }
+  },
+  "end": [
+   { <block-name>: { <configuration> } }
+  ]
 }
 
 ```
