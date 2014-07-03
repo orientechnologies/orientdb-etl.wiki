@@ -22,7 +22,7 @@ Assigns variable in the ETL process context.
 #### Example
 Transforms a row in CSV (as ODocument), using comma as separator, considering "NULL" as null value and skipping the rows 2-4:
 ```json
-{ csv: { separator: ",", nullValue: "NULL", skipFrom: 1, skipTo: 3 } },
+{ "csv": { "separator": ",", "nullValue": "NULL", "skipFrom": 1, "skipTo": 3 } }
 ```
 
 ### MERGE
@@ -42,7 +42,7 @@ Merges input ODocument with another one, loaded by a lookup. Lookup can be a loo
 #### Example
 Merges current record against the record returned by the lookup on index "V.URI" with the value contained in the  field "URI" of the input's document:
 ```json
-{ merge: { joinFieldName:"URI", lookup:"V.URI" } }
+{ "merge": { "joinFieldName":"URI", "lookup":"V.URI" } }
 ```
 
 ### VERTEX
@@ -60,5 +60,5 @@ Transforms a ODocument in a OrientVertex.
 #### Example
 Transform the ODocument in a Vertex setting as class the value of "$className" variable:
 ```json
-{ vertex: { class: "$className"} }
+{ "vertex": { "class": "$className"} }
 ```
