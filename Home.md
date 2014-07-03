@@ -1,9 +1,16 @@
 Welcome to the OrientDB-ETL module. By using this module you can easily move data from and to OrientDB.
 
+Available Components
+- [[Blocks]]
+- [[Extractors]]
+- [[Transformers]]
+- [[Loaders]]
+
 Examples:
 - [Import DBPedia](Import-from-DBPedia)
 
-```json
+## Configuration Syntax
+```
 {
   "config": {
     <name>: <value>
@@ -17,12 +24,9 @@ Examples:
   "transformers" : [
     { <transformer-name>: { <configuration> } }
   ],
-  "loader" : {
-    <loader-name>: { <configuration> }
-  },
+  "loader" : { <loader-name>: { <configuration> } },
   "end": [
    { <block-name>: { <configuration> } }
   ]
 }
-
 ```
