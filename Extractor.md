@@ -17,5 +17,5 @@ Extract a file content line by line. Files can be text or compressed with tar.gz
 Extract from the file "/temp/actor.tar.gz":
 
 ```json
-line: { path: "/temp/actor.tar.gz", lock : true }
+{ "line": { "path": "/temp/actor.tar.gz", "lock" : true } }
 ```
