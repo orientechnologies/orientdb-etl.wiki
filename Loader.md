@@ -7,16 +7,16 @@ Loads record and vertices into a OrientDB database.
 - Accepted input classes: [**ODocument**, **OrientVertex**]
 
 #### Syntax
-| Parameter | Description | Mandatory | Default value |
-|-----------|-------------|-----------|-----------|
-|dbURL|Database URL|true|-|
-|dbUser|User Name|false|admin|
-|dbPassword|User Password|false|admin|
-|dbAutoCreate|If the database not exists, create it automatically|false|true|
-|tx|Use [transactions](https://github.com/orientechnologies/orientdb/wiki/Transactions) or not|false|false|
-|batchCommit|With [transactions](https://github.com/orientechnologies/orientdb/wiki/Transactions) enabled, commit every X entries. Use this to avoid having one huge transaction in memory|false|0|
-|dbType|Database type, between 'graph' or 'document'|false|document|
-|indexes|Contains the indexes used on ETL process. Before starting any declared index not present in database will be created automatically. Index configuration must have "type", "class" and "fields"|false|-|
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|dbURL|Database URL|string|true|-|
+|dbUser|User Name|string|false|admin|
+|dbPassword|User Password|string|false|admin|
+|dbAutoCreate|If the database not exists, create it automatically|boolean|false|true|
+|tx|Use [transactions](https://github.com/orientechnologies/orientdb/wiki/Transactions) or not|boolean|false|false|
+|batchCommit|With [transactions](https://github.com/orientechnologies/orientdb/wiki/Transactions) enabled, commit every X entries. Use this to avoid having one huge transaction in memory|integer|false|0|
+|dbType|Database type, between 'graph' or 'document'|string|false|document|
+|indexes|Contains the indexes used on ETL process. Before starting any declared index not present in database will be created automatically. Index configuration must have "type", "class" and "fields"|inner document|false|-|
 
 #### Example
 Below an example of configuration to load in a OrientDB database called "dbpedia" in directory "/temp/databases" open using "plocal" protocol and used as "graph". The loading is transactional and commits the transaction every 1,000 inserts. To lookup vertices has been create the index against the property string "URI" in base vertex "V" class. The index is unique.
