@@ -151,5 +151,5 @@ Transform a JOIN value in LINK in current record with the result of the lookup. 
 #### Example
 Transform a JOIN value in LINK in current record (set as "parent" of type LINK) with the result of the lookup on index "D.inode" with the value contained in the field "inode_parent" of the input's document:
 ```json
-{ link: { linkFieldName: "parent", linkFieldType: "LINK", joinFieldName: "inode_parent", lookup:"D.inode", unresolvedLinkAction:"CREATE"} }
+{ "link": { "linkFieldName": "parent", "linkFieldType": "LINK", "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
 ```
