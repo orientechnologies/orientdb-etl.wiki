@@ -4,7 +4,7 @@ Available Transformers
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[CSV](Transformer#csv)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)| |
+|[CSV](Transformer#csv)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|[SKIP](Transformer#skip) |
 
 
 ### CSV
@@ -67,4 +67,45 @@ Transforms a ODocument in a OrientVertex.
 Transform the ODocument in a Vertex setting as class the value of "$className" variable:
 ```json
 { "vertex": { "class": "$className"} }
+```
+
+
+### SKIP
+Skip an execution in pipeline if the condition in "expression" field is true.
+
+- Component name: **skip**
+- Supported inputs types: [**ODocument**, **OrientVertex**]
+- Output: same type as input
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|expression|SQL expression to evaluate. If true the current execution is skipped|string|true|-|
+
+#### Example
+Skip the current record if name is null:
+```json
+{ "skip": { "expression": "name is null"} }
+```
+
+
+### CODE
+Executes a snippet of code in any of the JVM supported languages. Default is Javascript. Last object in the code is returned as output.
+
+- Component name: **code**
+- Supported inputs types: [**Object**]
+- Output: **Object**
+
+#### Syntax
+| Parameter | Description | Mandatory | Default value |
+|-----------|-------------|-----------|-----------|
+|language|Programming language used|string|false|Javascript|
+|code|Code to execute|string|true|-|
+
+#### Example
+Displays current record and returns the parent.
+```json
+{ "code": { "language": "Javascript",
+            "code": "print('Current record: ' + record); record.field('parent');"} 
+}
 ```
