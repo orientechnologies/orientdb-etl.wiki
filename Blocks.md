@@ -15,7 +15,7 @@ Assigns variable in the ETL process context.
 Concats the $fileName variable to $fileDirectory to create the new variable $filePath:
 
 ```json
-{ "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} },
+{ "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} }
 ```
 
 ### CODE
@@ -33,5 +33,6 @@ Execute a snippet of code in any of the JVM supported languages. Default is Java
 
 ```json
 { "code": { "language": "Javascript",
-            "code": "print('Hello World!');"} },
+            "code": "print('Hello World!');"} 
+}
 ```
