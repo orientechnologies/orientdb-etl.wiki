@@ -1,9 +1,7 @@
-
 ## OrientDB loader
 ### Syntax
 Component name: **orientdb**
 
-```
 | Parameter | Description | Mandatory | Default value |
 |-----------|-------------|-----------|-----------|
 |dbURL|Database URL|true|-|
