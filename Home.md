@@ -8,7 +8,8 @@ Welcome to the OrientDB-ETL module. By using this module you can easily move dat
 ```
 EXTRACTOR => TRANSFORMERS[] => LOADER
 ```
-Example:
+Example of a process that extract from a CSV file, apply some change, lookup if the record has already been created and then store the record as document against OrientDB database:
+
 ```
 +----------------+-----------------------+-----------+
 |   EXTRACTOR    | TRANSFORMERS pipeline |  LOADER   |
@@ -35,10 +36,10 @@ $ ./oetl.sh config-dbpedia.json
 ```
 
 ## Available Components
-- [[Blocks]]
-- [[Extractors]]
-- [[Transformers]]
-- [[Loaders]]
+- [Block](Blocks)
+- [Extractors](Extractor)
+- [Transformers](Transformer)
+- [Loaders]](Loader)
 
 Examples:
 - [Import DBPedia](Import-from-DBPedia)
