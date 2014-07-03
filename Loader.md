@@ -1,8 +1,8 @@
 **Loader** components are the last part of the ETL process responsible of the saving of records.
 
 ## OrientDB Loader
-Component name: **orientdb**
-Input accepted: ODocument and OrientVertex classes
+- Component name: **orientdb**
+- Input accepted: ODocument and OrientVertex classes
 
 ### Syntax
 | Parameter | Description | Mandatory | Default value |
