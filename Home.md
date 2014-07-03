@@ -43,25 +43,3 @@ $ ./oetl.sh config-dbpedia.json
 
 Examples:
 - [Import DBPedia](Import-from-DBPedia)
-
-## Configuration Syntax
-```
-{
-  "config": {
-    <name>: <value>
-  },
-  "begin": [
-    { <block-name>: { <configuration> } }
-  ],
-  "extractor" : {
-    { <extractor-name>: { <configuration> } }
-  },
-  "transformers" : [
-    { <transformer-name>: { <configuration> } }
-  ],
-  "loader" : { <loader-name>: { <configuration> } },
-  "end": [
-   { <block-name>: { <configuration> } }
-  ]
-}
-```
