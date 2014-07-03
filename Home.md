@@ -11,11 +11,11 @@ EXTRACTOR => TRANSFORMERS[] => LOADER
 Example of a process that extract from a CSV file, apply some change, lookup if the record has already been created and then store the record as document against OrientDB database:
 
 ```
-+----------------+-----------------------+-----------+
-|   EXTRACTOR    | TRANSFORMERS pipeline |  LOADER   |
-+----------------+-----------------------+-----------+
-|    FILE       ==>  CSV->FIELD->MERGE  ==> OrientDB |
-+----------------+-----------------------+-----------+
++-----------+-----------------------+-----------+
+| EXTRACTOR | TRANSFORMERS pipeline |  LOADER   |
++-----------+-----------------------+-----------+
+|   FILE   ==>  CSV->FIELD->MERGE  ==> OrientDB |
++-----------+-----------------------+-----------+
 ```
 
 
@@ -39,7 +39,7 @@ $ ./oetl.sh config-dbpedia.json
 - [Block](Blocks)
 - [Extractors](Extractor)
 - [Transformers](Transformer)
-- [Loaders]](Loader)
+- [Loaders](Loader)
 
 Examples:
 - [Import DBPedia](Import-from-DBPedia)
