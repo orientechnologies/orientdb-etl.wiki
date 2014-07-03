@@ -2,8 +2,10 @@ Welcome to the OrientDB-ETL module. By using this module you can easily move dat
 
 ## Installation
 Starting from OrientDB v2.0 the ETL module will be distributed in bundle with the official release. If you want to use it, then follow these steps:
-- Clone the repository on your computer, by executing: ```git clone https://github.com/orientechnologies/orientdb-etl.git```
-- Compile the module, by executing: ```mvn clean install```
+- Clone the repository on your computer, by executing:
+ - ```git clone https://github.com/orientechnologies/orientdb-etl.git```
+- Compile the module, by executing:
+ - ```mvn clean install```
 - Copy ```script/oetl.sh``` (or .bat under Windows) to $ORIENTDB_HOME/bin
 - Copy ```target/orientdb-etl-2.0-SNAPSHOT.jar``` to $ORIENTDB_HOME/lib
 
