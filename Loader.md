@@ -1,20 +1,19 @@
 
 
-
 ## OrientDB loader
 ### Syntax
-```json
-"orientdb": {
 ```
+Component name: **orientdb**
+
 | Parameter | Description | Mandatory | Default value |
-+-----------+-----------+-----------+-----------
+|-----------|-------------|-----------|-----------|
 |dbURL|Database URL|true|-|
 |dbUser|User Name|false|admin|
 |dbPassword|User Password|false|admin|
 |dbAutoCreate|If the database not exists, create it automatically|false|true|
-|tx||false|false|
-|batchCommit||false|0|
-|dbType||false|document|
+|tx|Use [transactions](https://github.com/orientechnologies/orientdb/wiki/Transaction) or not|false|false|
+|batchCommit|With [transactions](https://github.com/orientechnologies/orientdb/wiki/Transaction) enabled, commit every X entries. Use this to avoid having one huge transaction in memory|false|0|
+|dbType|Database type, between 'graph' or 'document'|false|document|
 |indexes|Contains the indexes used on ETL process. Before starting any declared index not present in database will be created automatically. |false|-|
 ```
     }
