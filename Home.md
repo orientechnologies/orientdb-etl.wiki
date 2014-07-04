@@ -43,6 +43,7 @@ $ ./oetl.sh config-dbpedia.json
 
 Examples:
 - [Import DBPedia](Import-from-DBPedia)
+- [Import from a DBMS](Import-from-DBMS)
 
 Roadmap:
 The project is in beta status, but will be final with OrientDB 2.0 whee we'll provide more components.
