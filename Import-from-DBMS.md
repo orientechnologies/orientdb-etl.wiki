@@ -9,7 +9,11 @@ With the configuration below all the records from the table "Client" are importe
     "verbose": true,
   },
   "extractor" : {
-    "jdbc": { "driver": "com.mysql.jdbc.Driver", "url": "jdbc:mysql://localhost/mysqlcrm", "userName": "root", "userPassword": "", "query": "select * from Client" }
+    "jdbc": { "driver": "com.mysql.jdbc.Driver",
+              "url": "jdbc:mysql://localhost/mysqlcrm", 
+              "userName": "root",
+              "userPassword": "",
+              "query": "select * from Client" }
   },
   "transformers" : [
    { "vertex": { "class": "Client"} }
