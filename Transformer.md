@@ -1,4 +1,4 @@
-Transformer components are executed in pipeline and transform an received input returning an output. 
+Transformer components are executed in pipeline. They work against the received input returning an output. 
 
 ## Available Transformers
 
@@ -9,9 +9,9 @@ Transformer components are executed in pipeline and transform an received input 
 
 
 ### CSV
-Assigns variable in the ETL process context.
+Converts a String in a Document parsing it as CSV.
 
-- Component name: **let**
+- Component name: **csv**
 - Supported inputs types: [**String**]
 - Output: **ODocument**
 
