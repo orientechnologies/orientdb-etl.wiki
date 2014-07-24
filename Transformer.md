@@ -61,7 +61,8 @@ Applies the class name based on the value of another field:
 Assigns to the "name" field the last part of a path:
 
 ```json
-{ "field": { "fieldName": "name", "expression": "path.substring( eval( '$current.path.lastIndexOf(\"/\") + 1') )" }
+{ "field": { "fieldName": "name", 
+      "expression": "path.substring( eval( '$current.path.lastIndexOf(\"/\") + 1') )" }
 ```
 
 ### MERGE
