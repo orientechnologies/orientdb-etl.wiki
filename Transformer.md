@@ -4,8 +4,8 @@ Transformer components are executed in pipeline. They work against the received 
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[CSV](Transformer#csv)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|[SKIP](Transformer#skip) |
-|[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|
+|[CSV](Transformer#csv)|[FIELD](Transformer#field)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|
+|[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|[SKIP](Transformer#skip) |
 
 
 ### CSV
@@ -31,6 +31,24 @@ Transforms a row in CSV (as ODocument), using comma as separator, considering "N
 ```json
 { "csv": { "separator": ",", "nullValue": "NULL",
            "skipFrom": 1, "skipTo": 3 } }
+```
+## FIELD
+Execute a SQL transformation against a field.
+
+- Component name: **vertex**
+- Supported inputs types: [**ODocument**]
+- Output: **ODocument**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|fieldName|Document's field name to assign|string|true|-|
+|expression|Expression to evaluate. You can use [OrientDB SQL syntax](https://github.com/orientechnologies/orientdb/wiki/SQL-Where#syntax)|string|true|-|
+
+#### Example
+Transform the field 'class' into the ODocument's class by prefixing it with '_':
+```json
+{ "field": { "fieldName": "@class", "expression": "class.prefix('_')"} }
 ```
 
 ### MERGE
