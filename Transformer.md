@@ -1,4 +1,4 @@
-Transformer components are executed in pipeline. They work against the received input returning an output. 
+> Transformer components are executed in pipeline. They work against the received input returning an output. 
 
 ## Available Transformers
 
@@ -45,11 +45,21 @@ Execute a SQL transformation against a field.
 |fieldName|Document's field name to assign|string|true|-|
 |expression|Expression to evaluate. You can use [OrientDB SQL syntax](https://github.com/orientechnologies/orientdb/wiki/SQL-Where#syntax)|string|true|-|
 
-#### Example
-Transform the field 'class' into the ODocument's class by prefixing it with '_':
+#### Examples
+Transforms the field 'class' into the ODocument's class by prefixing it with '_':
 ```json
 { "field": { "fieldName": "@class", "expression": "class.prefix('_')"} }
 ```
+
+Applies the class name based on the value of another field:
+```json
+{ field: { fieldName: "@class", expression: "if( ( fileCount >= 0 ), 'D', 'F')"} },
+```
+
+Assigns to the "name" field the last part of a path:
+```json
+{ field: { fieldName: "name", expression: "path.substring( eval( '$current.path.lastIndexOf(\"/\") + 1') )" } ```
+
 
 ### MERGE
 Merges input ODocument with another one, loaded by a lookup. Lookup can be a lookup against an index or a SELECT query.
