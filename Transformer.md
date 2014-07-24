@@ -1,4 +1,4 @@
-> Transformer components are executed in pipeline. They work against the received input returning an output. 
+Transformer components are executed in pipeline. They work against the received input returning an output. 
 
 ## Available Transformers
 
