@@ -2,6 +2,7 @@ One of the most important OrientDB-ETL module features is the simplicity to conf
 
 The Configuration file is divided in the following sections:
 - **config**, to manage all the settings and context's variables used by any component of the process
+- **source**, to manage the source to process
 - **begin**, as a list of [Blocks](Block) to execute in order. This section is executed when the process begins
 - **extractor**, contains the [[Extractor]] configuration
 - **transformers**, contains the list of [Transformers](Transformer) configuration to execute in pipeline
@@ -17,6 +18,9 @@ The Configuration file is divided in the following sections:
   "begin": [
     { <block-name>: { <configuration> } }
   ],
+  "source" : {
+    { <source-name>: { <configuration> } }
+  },
   "extractor" : {
     { <extractor-name>: { <configuration> } }
   },
@@ -43,8 +47,11 @@ Example:
    { "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} },
    { "let": { "name": "$className", "value": "$fileName.substring( 0, $fileName.indexOf(".") )"} }
   ],
+  "source" : {
+    "file": { "path": "$filePath", "lock" : true }
+  },
   "extractor" : {
-    "line": { "path": "$filePath", "lock" : true }
+    "row": {}
   },
   "transformers" : [
    { "csv": { "separator": ",", "nullValue": "NULL", "skipFrom": 1, "skipTo": 3 } },
