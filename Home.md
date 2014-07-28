@@ -37,6 +37,7 @@ $ ./oetl.sh config-dbpedia.json
 
 ## Available Components
 - [Blocks](Block)
+- [Sources](Source)
 - [Extractors](Extractor)
 - [Transformers](Transformer)
 - [Loaders](Loader)
