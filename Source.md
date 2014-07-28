@@ -57,6 +57,11 @@ Use a HTTP endpoint as content source.
 #### Example
 
 ```json
-{ "http": { "path": "/temp/actor.tar.gz", "lock" : true } }
+{ "http": { "url": "http://ip.jsontest.com/",
+            "method": "GET",
+            headers: {
+              "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36"
+            }
+ } }
 ```
 
