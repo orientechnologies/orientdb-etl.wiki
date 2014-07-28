@@ -4,7 +4,7 @@
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[row](Extractor#row)|[JDBC](Extractor#jdbc)| | |
+|[row](Extractor#row)|[jdbc](Extractor#jdbc)|[json](Extractor#json) | |
 
 ### row
 Extracts content row by row.
@@ -45,4 +45,21 @@ Extracts all the Client from the MySQL database "test" hosted on localhost:
 
 ```json
 jdbc: { driver: "com.mysql.jdbc.Driver", url: "jdbc:mysql://localhost/test", userName: "root", userPassword: "", query: "select * from Client" }
+```
+
+### json
+Extracts content by parsing json objects. If the content has more json items must be enclosed between [].
+
+- Component name: **json**
+- Output class: [**ODocument**]
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+
+
+#### Example
+
+```json
+{ "json": {} }
 ```
