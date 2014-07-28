@@ -36,8 +36,8 @@ The Configuration file is divided in the following sections:
 
 ## Values
 - context variables can be used by prefixing them with $
-- to execute an expression using OrientDB SQL, use `={<expression>}`
-
+- `$input` is the context variable assigned before each transformation
+- to execute an expression using OrientDB SQL, use `={<expression>}`, example: `={eval('3 * 5')}`
 
 Example:
 
