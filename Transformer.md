@@ -6,7 +6,7 @@ Transformer components are executed in pipeline. They work against the received 
 |-----|-----|-----|-----|
 |[CSV](Transformer#csv)|[FIELD](Transformer#field)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|
 |[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|[SKIP](Transformer#skip) |
-|[LOG](Transformer#log)| | | 
+|[LOG](Transformer#log)|[BLOCK](Transformer#block) | | 
 
 
 ### CSV
@@ -216,3 +216,30 @@ Log current value with "-> " as prefix:
 ```json
 { "log": { "prefix" : "-> "} }
 ```
+
+
+### Block
+Executes a block as transformation step.
+
+- Component name: **block**
+- Supported inputs types: [**Any**]
+- Output: **Any**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|block|[Block](Block) to execute|document|true|-|
+
+
+#### Example
+Simply log current value:
+```json
+{ "block": {
+    "let": {
+      "name": "id",
+      "value": "={eval('$input.amount * 2')}"
+    }
+  }
+}
+```
+
