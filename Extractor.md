@@ -4,26 +4,23 @@
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[LINE(File)](Extractor#line)|[JDBC](Extractor#jdbc)| | |
+|[row](Extractor#row)|[JDBC](Extractor#jdbc)| | |
 
-### LINE
-Extracts a file content line by line. Files can be text or compressed with tar.gz.
+### row
+Extracts content row by row.
 
-- Component name: **line**
+- Component name: **row**
 - Output class: [**String**]
 
 #### Syntax
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
-|path|File path|string|true|-|
-|lock|Lock the file while the extraction phase|boolean|false|false|
 
 
 #### Example
-Extracts from the file "/temp/actor.tar.gz":
 
 ```json
-{ "line": { "path": "/temp/actor.tar.gz", "lock" : true } }
+{ "row": {} }
 ```
 
 
