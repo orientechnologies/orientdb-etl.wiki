@@ -34,6 +34,11 @@ The Configuration file is divided in the following sections:
 }
 ```
 
+## Values
+- context variables can be used by prefixing them with $
+- to execute an expression using OrientDB SQL, use `={<expression>}`
+
+
 Example:
 
 ```json
