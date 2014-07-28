@@ -1,5 +1,7 @@
 Transformer components are executed in pipeline. They work against the received input returning an output. 
 
+Before the execution, the `$input` variable is always assigned, so you can get at run-time and use if needed.
+
 ## Available Transformers
 
 |  |  |  |  |
