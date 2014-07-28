@@ -219,7 +219,7 @@ Log current value with "-> " as prefix:
 
 
 ### Block
-Executes a block as transformation step.
+Executes a [[Block]] as transformation step.
 
 - Component name: **block**
 - Supported inputs types: [**Any**]
@@ -228,7 +228,7 @@ Executes a block as transformation step.
 #### Syntax
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
-|block|[Block](Block) to execute|document|true|-|
+|block|[[Block]] to execute|document|true|-|
 
 
 #### Example
