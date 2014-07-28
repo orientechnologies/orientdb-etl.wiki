@@ -6,6 +6,7 @@ Transformer components are executed in pipeline. They work against the received 
 |-----|-----|-----|-----|
 |[CSV](Transformer#csv)|[FIELD](Transformer#field)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|
 |[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|[SKIP](Transformer#skip) |
+|[LOG](Transformer#log)| | | 
 
 
 ### CSV
@@ -176,7 +177,8 @@ Transform a JOIN value in LINK in current record with the result of the lookup. 
 #### Syntax
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
-|joinFieldName|Field name where the join value is saved|string|true|-|
+|joinFieldName|Field name where the join value is saved|string|false|-|
+|joinValue|Value to lookup|string|false|-|
 |linkFieldName|Field name containing the link to set|string|true|-|
 |linkFieldType|Type of link between: LINK, LINKSET and LINKLIST|string|true|-|
 |lookup|Can be the index name where to execute the lookup, or a SELECT query|string|true|-|
@@ -187,4 +189,30 @@ Transform a JOIN value in LINK in current record (set as "parent" of type LINK) 
 ```json
 { "link": { "linkFieldName": "parent", "linkFieldType": "LINK",
             "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
+```
+
+
+### LOG
+Logs the input object to System.out.
+
+- Component name: **log**
+- Supported inputs types: [**Any**]
+- Output: **Any**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|prefix|Prefix to write before the content|string|false|-|
+|postfix|Postfix to write after the content|string|false|-|
+
+
+#### Example
+Simply log current value:
+```json
+{ "log": {} }
+```
+
+Log current value with "-> " as prefix:
+```json
+{ "log": { "prefix" : "-> "} }
 ```
