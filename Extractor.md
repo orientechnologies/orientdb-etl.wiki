@@ -44,7 +44,14 @@ Extracts data from any **DBMS** that support [JDBC](http://en.wikipedia.org/wiki
 Extracts all the Client from the MySQL database "test" hosted on localhost:
 
 ```json
-jdbc: { driver: "com.mysql.jdbc.Driver", url: "jdbc:mysql://localhost/test", userName: "root", userPassword: "", query: "select * from Client" }
+{ "jdbc": {
+    "driver": "com.mysql.jdbc.Driver", 
+    "url": "jdbc:mysql://localhost/test", 
+    "userName": "root",   
+    "userPassword": "",
+    "query": "select * from Client" 
+  }
+}
 ```
 
 ### json
