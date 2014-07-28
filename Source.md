@@ -1,6 +1,6 @@
 **Source** components represent the source where to extract the content. Source is optional, some [[Extractor]] like JDBCExtractor works without a source.
 
-## Available Extractors
+## Available Sources
 
 |  |  |  |  |
 |-----|-----|-----|-----|
