@@ -55,13 +55,16 @@ Use a HTTP endpoint as content source.
 |headers|Request headers as inner document key/value|Document|false| |
 
 #### Example
+Execute a HTTP request against the URL "http://ip.jsontest.com/" in GET setting the User-Agent in headers:
 
 ```json
-{ "http": { "url": "http://ip.jsontest.com/",
-            "method": "GET",
-            headers: {
-              "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36"
-            }
- } }
+{ "http": {
+    "url": "http://ip.jsontest.com/",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36"
+    }
+  } 
+}
 ```
 
