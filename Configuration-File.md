@@ -34,11 +34,6 @@ The Configuration file is divided in the following sections:
 }
 ```
 
-## Values
-- context variables can be used by prefixing them with $
-- `$input` is the context variable assigned before each transformation
-- to execute an expression using OrientDB SQL, use `={<expression>}`, example: `={eval('3 * 5')}`
-
 Example:
 
 ```json
@@ -76,5 +71,15 @@ Example:
     }
   }
 }
-
 ```
+
+
+## Generic rules
+- context variables can be used by prefixing them with $
+- `$input` is the context variable assigned before each transformation
+- to execute an expression using OrientDB SQL, use `={<expression>}`, example: `={eval('3 * 5')}`
+
+## Conditional execution
+All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can be executed only if a condition is true by using the **if** conditional expression using the [OrientDB SQL syntax](https://github.com/orientechnologies/orientdb/wiki/SQL-Where). Example:
+
+```json
