@@ -100,6 +100,7 @@ All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can
 ## Conditional execution
 Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), supports the "verbose" setting. If set to "true" they display more information on execution. Example:
 
+```json
 { "http": {
     "url": "http://ip.jsontest.com/",
     "method": "GET",
@@ -109,3 +110,4 @@ Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), suppor
     "verbose": true
   } 
 }
+```
