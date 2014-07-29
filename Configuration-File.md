@@ -83,3 +83,17 @@ Example:
 All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can be executed only if a condition is true by using the **if** conditional expression using the [OrientDB SQL syntax](https://github.com/orientechnologies/orientdb/wiki/SQL-Where). Example:
 
 ```json
+{ "let": {
+    "name": "path",
+    "value": "C:/Temp",
+    "if": "${os.name} = 'Windows'"
+  }  
+},
+{ "let": {
+    "name": "path",
+    "value": "/tmp",
+    "if": "${os.name}.indexOf('nux')"
+  }  
+},
+
+````
