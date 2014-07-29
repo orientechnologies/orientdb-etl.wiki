@@ -96,3 +96,16 @@ All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can
   }  
 }
 ````
+
+## Conditional execution
+Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), supports the "verbose" setting. If set to "true" they display more information on execution. Example:
+
+{ "http": {
+    "url": "http://ip.jsontest.com/",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36"
+    },
+    "verbose": true
+  } 
+}
