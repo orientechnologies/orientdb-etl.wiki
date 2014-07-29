@@ -94,6 +94,5 @@ All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can
     "value": "/tmp",
     "if": "${os.name}.indexOf('nux')"
   }  
-},
-
+}
 ````
