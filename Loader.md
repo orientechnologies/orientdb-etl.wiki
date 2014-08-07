@@ -6,6 +6,7 @@ It's the default Loader. It prints the transformation result to the console outp
 - Component name: **output**
 - Accepted input classes: [**Object**]
 
+-----
 
 ### OrientDB
 Loads record and vertices into a OrientDB database.
@@ -42,3 +43,5 @@ Below an example of configuration to load in a OrientDB database called "dbpedia
       "indexes": [{"class":"V", "fields":["URI:string"], "type":"UNIQUE" }]
     }
 ```
+
+-----
