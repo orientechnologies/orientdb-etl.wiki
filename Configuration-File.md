@@ -73,7 +73,6 @@ Example:
 }
 ```
 
-
 ## Generic rules
 - context variables can be used by prefixing them with $
 - `$input` is the context variable assigned before each transformation
@@ -97,7 +96,7 @@ All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can
 }
 ````
 
-## Conditional execution
+## Verbose setting
 Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), supports the "verbose" setting. If set to "true" they display more information on execution. Example:
 
 ```json
@@ -111,3 +110,13 @@ Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), suppor
   } 
 }
 ```
+
+## Configuration variables
+All the variables declared in "config" block are bound in the execution context and can be used by ETL processing.
+
+There are also special variables used by ETL process:
+
+| Variable | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|verbose|Global "verbose" setting. If set to "true" the ETL process dumps more information to the console output. Useful to debug a ETL process.|boolean|false|false|
+|parallel|Executes pipelines in parallel by using all the available cores|boolean|false|false|
