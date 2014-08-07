@@ -1,5 +1,6 @@
-[[Home]] - [OrientDB Engine](https://github.com/orientechnologies/orientdb/wiki) - [Professional Support](http://orientechnologies.com/support.htm) - [Courses](http://orientechnologies.com/training.htm) - [Team](https://github.com/orientechnologies/orientdb/wiki/Team)
-- Copyright (C) Orient Technologies - All rights reserved.
+<p align="center">
+<a href="https://github.com/orientechnologies/orientdb-etl/wiki">Home</a> - <a href="https://github.com/orientechnologies/orientdb/wiki">OrientDB Engine</a> - <a href="http://orientechnologies.com/support.htm">Professional Support</a> - <a href="http://orientechnologies.com/training.htm">Courses</a> - <a href="https://github.com/orientechnologies/orientdb/wiki/Team">Team</a></p>
+<p align="center">Copyright (C) <a href="http://orientechnologies.com">Orient Technologies LTD</a> - All rights reserved.</p>
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
