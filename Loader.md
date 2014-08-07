@@ -1,5 +1,12 @@
 **Loader** components are the last part of the ETL process responsible of the saving of records.
 
+### Output
+It's the default Loader. It prints the transformation result to the console output.
+
+- Component name: **output**
+- Accepted input classes: [**Object**]
+
+
 ### OrientDB
 Loads record and vertices into a OrientDB database.
 
