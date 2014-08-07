@@ -16,13 +16,13 @@ Extracts content row by row.
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 
-
 #### Example
 
 ```json
 { "row": {} }
 ```
 
+-----
 
 ### JDBC
 Extracts data from any **DBMS** that support [JDBC](http://en.wikipedia.org/wiki/JDBC_driver) driver. In order to get the ETL component to connect to the source database, put the DBMS's JDBC driver in the **classpath** or **$ORIENTDB_HOME/lib** directory.
@@ -54,6 +54,8 @@ Extracts all the Client from the MySQL database "test" hosted on localhost:
 }
 ```
 
+-----
+
 ### json
 Extracts content by parsing json objects. If the content has more json items must be enclosed between [].
 
@@ -70,3 +72,4 @@ Extracts content by parsing json objects. If the content has more json items mus
 ```json
 { "json": {} }
 ```
+-----
