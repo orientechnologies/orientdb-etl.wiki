@@ -35,6 +35,9 @@ Transforms a row in CSV (as ODocument), using comma as separator, considering "N
 { "csv": { "separator": ",", "nullValue": "NULL",
            "skipFrom": 1, "skipTo": 3 } }
 ```
+
+-----
+
 ## FIELD
 Execute a SQL transformation against a field.
 
@@ -68,6 +71,8 @@ Assigns to the "name" field the last part of a path:
       "expression": "path.substring( eval( '$current.path.lastIndexOf(\"/\") + 1') )" }
 ```
 
+-----
+
 ### MERGE
 Merges input ODocument with another one, loaded by a lookup. Lookup can be a lookup against an index or a SELECT query.
 
@@ -87,6 +92,7 @@ Merges current record against the record returned by the lookup on index "V.URI"
 ```json
 { "merge": { "joinFieldName":"URI", "lookup":"V.URI" } }
 ```
+-----
 
 ### VERTEX
 Transforms a ODocument in a OrientVertex.
@@ -105,6 +111,7 @@ Transform the ODocument in a Vertex setting as class the value of "$className" v
 ```json
 { "vertex": { "class": "$className"} }
 ```
+-----
 
 ### EDGE
 Transform a JOIN value in one or more EDGEs between current vertex and all the vertices returned by the lookup. Lookup can be a lookup against an index or a SELECT query.
@@ -127,6 +134,7 @@ Creates an EDGE from the current vertex, with class "Parent", to all the vertice
 { "edge": { "class": "Parent", "joinFieldName": "inode_parent",
             "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
 ```
+-----
 
 ### SKIP
 Skip an execution in pipeline if the condition in "expression" field is true.
@@ -145,6 +153,7 @@ Skip the current record if name is null:
 ```json
 { "skip": { "expression": "name is null"} }
 ```
+-----
 
 
 ### CODE
@@ -168,6 +177,7 @@ Displays current record and returns the parent.
 }
 ```
 
+-----
 
 ### LINK
 Transform a JOIN value in LINK in current record with the result of the lookup. Lookup can be a lookup against an index or a SELECT query.
@@ -192,6 +202,7 @@ Transform a JOIN value in LINK in current record (set as "parent" of type LINK) 
 { "link": { "linkFieldName": "parent", "linkFieldType": "LINK",
             "joinFieldName": "inode_parent", "lookup":"D.inode", "unresolvedLinkAction":"CREATE"} }
 ```
+-----
 
 
 ### LOG
@@ -207,7 +218,6 @@ Logs the input object to System.out.
 |prefix|Prefix to write before the content|string|false|-|
 |postfix|Postfix to write after the content|string|false|-|
 
-
 #### Example
 Simply log current value:
 ```json
@@ -219,6 +229,7 @@ Log current value with "-> " as prefix:
 { "log": { "prefix" : "-> "} }
 ```
 
+-----
 
 ### Block
 Executes a [[Block]] as transformation step.
@@ -245,3 +256,4 @@ Simply log current value:
 }
 ```
 
+-----
