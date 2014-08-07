@@ -1,5 +1,13 @@
 **Loader** components are the last part of the ETL process responsible of the saving of records.
 
+## Available Loaders
+
+|  |  |  |  |
+|-----|-----|-----|-----|
+|[Output](Loader#output)|[OrientDB](Loader#orientdb)| | |
+
+-----
+
 ### Output
 It's the default Loader. It prints the transformation result to the console output.
 
