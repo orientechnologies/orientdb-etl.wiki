@@ -12,12 +12,15 @@ Example of a process that extract from a CSV file, apply some change, lookup if 
 
 ```
 +-----------+-----------------------+-----------+
-| EXTRACTOR | TRANSFORMERS pipeline |  LOADER   |
+|           |              PIPELINE             |
++ EXTRACTOR +-----------------------+-----------+
+|           |     TRANSFORMERS      |  LOADER   |
 +-----------+-----------------------+-----------+
 |   FILE   ==>  CSV->FIELD->MERGE  ==> OrientDB |
 +-----------+-----------------------+-----------+
 ```
 
+The pipeline, made of transformation and loading phases, can run in parallel by setting the configuration ```{"parallel":true}```.
 
 ## Installation
 Starting from OrientDB v2.0 the ETL module will be distributed in bundle with the official release. If you want to use it, then follow these steps:
