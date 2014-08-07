@@ -30,6 +30,7 @@ Below an example of configuration to load in a OrientDB database called "dbpedia
       "dbAutoCreate": true,
       "tx": false,
       "batchCommit": 1000,
+      "wal" : false,
       "dbType": "graph",
       "indexes": [{"class":"V", "fields":["URI:string"], "type":"UNIQUE" }]
     }
