@@ -25,6 +25,7 @@ Extracts from the file "/temp/actor.tar.gz":
 { "file": { "path": "/temp/actor.tar.gz", "lock" : true } }
 ```
 
+-----
 
 ### Input
 Extracts data from console input. This is useful when the ETL works in PIPE with other tools
@@ -41,6 +42,7 @@ Extracts the file as input
 ```
 cat /etc/csv|oetl.sh "{transformers:[{csv:{}}]}"
 ```
+-----
 
 ### HTTP
 Use a HTTP endpoint as content source.
@@ -68,3 +70,4 @@ Execute a HTTP request against the URL "http://ip.jsontest.com/" in GET setting 
 }
 ```
 
+-----
