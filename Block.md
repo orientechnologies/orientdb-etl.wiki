@@ -1,6 +1,12 @@
 **Block** components execute operations.
 
-### LET
+## Available Blocks
+
+|  |  |  |  |
+|-----|-----|-----|-----|
+|[let](Block#row)|[code](Block#code)|[console](Block#console) | |
+
+### let
 Assigns variable in the ETL process context.
 
 - Component name: **let**
@@ -18,7 +24,7 @@ Concats the $fileName variable to $fileDirectory to create the new variable $fil
 { "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} }
 ```
 
-### CODE
+### code
 Execute a snippet of code in any of the JVM supported languages. Default is Javascript.
 
 - Component name: **code**
