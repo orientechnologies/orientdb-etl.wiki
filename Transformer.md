@@ -124,6 +124,7 @@ Transform a JOIN value in one or more EDGEs between current vertex and all the v
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 |joinFieldName|Field name where the join value is saved|string|true|-|
+|direction|Edge direction|string|false|'out'|
 |class|Edge's class name|string|false|'E'|
 |lookup|Can be the index name where to execute the lookup, or a SELECT query|string|true|-|
 |unresolvedLinkAction|Action to execute in case the JOIN hasn't been resolved. Actions can be: 'NOTHING' (do nothing), CREATE (create a OrientVertex setting as primary key the join value), WARNING (increment warnings), ERROR (increment errors), HALT (interrupt the process), SKIP (skip current row).|string|false|NOTHING|
