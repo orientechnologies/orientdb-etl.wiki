@@ -14,7 +14,7 @@ Assigns variable in the ETL process context.
 #### Syntax
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
-|name|Variable name. Doesn't matter if has the $ as prefix, it will be stored without it|string|true|-|
+|name|Variable name. Any $ prefix is ignored|string|true|-|
 |value|Value to assign|any|true|-|
 
 #### Example
