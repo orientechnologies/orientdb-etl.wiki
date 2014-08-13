@@ -24,8 +24,8 @@ Execute a snippet of code in any of the JVM supported languages. Default is Java
 - Component name: **code**
 
 #### Syntax
-| Parameter | Description | Mandatory | Default value |
-|-----------|-------------|-----------|-----------|
+| Parameter | Description | Type| Mandatory | Default value |
+|-----------|-------------|-----|-----------|-----------|
 |language|Programming language used|string|false|Javascript|
 |code|Code to execute|string|true|-|
 
@@ -34,5 +34,32 @@ Execute a snippet of code in any of the JVM supported languages. Default is Java
 ```json
 { "code": { "language": "Javascript",
             "code": "print('Hello World!');"} 
+}
+```
+
+### Console
+Execute commands invoking the [OrientDB Console](https://github.com/orientechnologies/orientdb/wiki/Console-Commands).
+
+- Component name: **console**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|file|File path containing the commands to execute|string|false|-|
+|commands|Array of commands, as string, to execute in sequence|string array|false|-|
+
+#### Example
+
+Invoice the console with a file containing the commands to execute
+```json
+{ "console": { "file": "/temp/commands.sql"}  }
+```
+
+```json
+{ "console": { 
+    "commands": [
+      "CONNECT plocal:/temp/db/mydb admin admin",
+      "INSERT INTO Account set name = 'Luca'"
+  ] }
 }
 ```
