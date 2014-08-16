@@ -27,5 +27,4 @@ With the configuration below all the records from the table "Client" are importe
     }
   }
 }
-
 ```

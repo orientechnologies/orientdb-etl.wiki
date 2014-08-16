@@ -18,7 +18,7 @@ Extracts content row by row.
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 
-#### Example
+#### Example
 
 ```json
 { "row": {} }
@@ -42,7 +42,7 @@ Extracts data from any **DBMS** that support [JDBC](http://en.wikipedia.org/wiki
 |query|Query that extract the record to import|string|true|-|
 |queryCount|Query that return the count of the fetched records. This is used to provide a correct progress indicator|string|false|-|
 
-#### Example
+#### Example
 Extracts all the Client from the MySQL database "test" hosted on localhost:
 
 ```json
@@ -69,7 +69,7 @@ Extracts content by parsing json objects. If the content has more json items mus
 |-----------|-------------|------|-----------|-----------|
 
 
-#### Example
+#### Example
 
 ```json
 { "json": {} }
