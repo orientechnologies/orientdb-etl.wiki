@@ -1,3 +1,5 @@
+# ETL - BLocks
+
 **Block** components execute operations.
 
 ## Available Blocks
@@ -17,7 +19,7 @@ Assigns variable in the ETL process context.
 |name|Variable name. Any $ prefix is ignored|string|true|-|
 |value|Value to assign|any|true|-|
 
-#### Example
+#### Example
 Concats the $fileName variable to $fileDirectory to create the new variable $filePath:
 
 ```json
@@ -35,11 +37,11 @@ Execute a snippet of code in any of the JVM supported languages. Default is Java
 |language|Programming language used|string|false|Javascript|
 |code|Code to execute|string|true|-|
 
-#### Example
+#### Example
 
 ```json
 { "code": { "language": "Javascript",
-            "code": "print('Hello World!');"} 
+            "code": "print('Hello World!');"}
 }
 ```
 
@@ -54,7 +56,7 @@ Execute commands invoking the [OrientDB Console](https://github.com/orientechnol
 |file|File path containing the commands to execute|string|false|-|
 |commands|Array of commands, as string, to execute in sequence|string array|false|-|
 
-#### Example
+#### Example
 
 Invoice the console with a file containing the commands to execute
 ```json
@@ -62,7 +64,7 @@ Invoice the console with a file containing the commands to execute
 ```
 
 ```json
-{ "console": { 
+{ "console": {
     "commands": [
       "CONNECT plocal:/temp/db/mydb admin admin",
       "INSERT INTO Account set name = 'Luca'"

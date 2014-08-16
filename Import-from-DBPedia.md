@@ -1,3 +1,5 @@
+# Import from DB-Pedia
+
 [DBPedia](http://wiki.dbpedia.org/DBpediaAsTables) exports all the entities as GZipped CSV files.
 Features:
 - First line contains column names, second, third and forth has meta information we'll skip (look at ```"skipFrom": 1, "skipTo": 3```in CSV transformer)

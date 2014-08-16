@@ -1,3 +1,5 @@
+# ETL - Extractors
+
 **Extractor** components are the first part of the ETL process responsible of extracting data.
 
 ## Available Extractors
@@ -45,11 +47,11 @@ Extracts all the Client from the MySQL database "test" hosted on localhost:
 
 ```json
 { "jdbc": {
-    "driver": "com.mysql.jdbc.Driver", 
-    "url": "jdbc:mysql://localhost/test", 
-    "userName": "root",   
+    "driver": "com.mysql.jdbc.Driver",
+    "url": "jdbc:mysql://localhost/test",
+    "userName": "root",
     "userPassword": "",
-    "query": "select * from Client" 
+    "query": "select * from Client"
   }
 }
 ```

@@ -1,4 +1,5 @@
-Transformer components are executed in pipeline. They work against the received input returning an output. 
+# ETL Transformers
+Transformer components are executed in pipeline. They work against the received input returning an output.
 
 Before the execution, the `$input` variable is always assigned, so you can get at run-time and use if needed.
 
@@ -8,7 +9,7 @@ Before the execution, the `$input` variable is always assigned, so you can get a
 |-----|-----|-----|-----|
 |[CSV](Transformer#csv)|[FIELD](Transformer#field)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|
 |[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|[SKIP](Transformer#skip) |
-|[LOG](Transformer#log)|[BLOCK](Transformer#block) | | 
+|[LOG](Transformer#log)|[BLOCK](Transformer#block) | |
 
 
 ### CSV
@@ -67,7 +68,7 @@ Applies the class name based on the value of another field:
 Assigns to the "name" field the last part of a path:
 
 ```json
-{ "field": { "fieldName": "name", 
+{ "field": { "fieldName": "name",
       "expression": "path.substring( eval( '$current.path.lastIndexOf(\"/\") + 1') )" }
 ```
 
@@ -174,7 +175,7 @@ Executes a snippet of code in any of the JVM supported languages. Default is Jav
 Displays current record and returns the parent.
 ```json
 { "code": { "language": "Javascript",
-            "code": "print('Current record: ' + record); record.field('parent');"} 
+            "code": "print('Current record: ' + record); record.field('parent');"}
 }
 ```
 
@@ -233,7 +234,7 @@ Log current value with "-> " as prefix:
 -----
 
 ### Block
-Executes a [[Block]] as transformation step.
+Executes a [Block](Block) as transformation step.
 
 - Component name: **block**
 - Supported inputs types: [**Any**]
@@ -242,7 +243,7 @@ Executes a [[Block]] as transformation step.
 #### Syntax
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
-|block|[[Block]] to execute|document|true|-|
+|block|[Block](Block) to execute|document|true|-|
 
 
 #### Example

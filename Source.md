@@ -1,4 +1,6 @@
-**Source** components represent the source where to extract the content. Source is optional, some [[Extractor]] like JDBCExtractor works without a source.
+# ETL - Sources
+
+**Source** components represent the source where to extract the content. Source is optional, some [Extractor](Extractor) like JDBCExtractor works without a source.
 
 ## Available Sources
 
@@ -66,7 +68,7 @@ Execute a HTTP request against the URL "http://ip.jsontest.com/" in GET setting 
     "headers": {
       "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36"
     }
-  } 
+  }
 }
 ```
 
