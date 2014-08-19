@@ -9,7 +9,7 @@ Before the execution, the `$input` variable is always assigned, so you can get a
 |-----|-----|-----|-----|
 |[CSV](Transformer#csv)|[FIELD](Transformer#field)|[MERGE](Transformer#merge)|[VERTEX](Transformer#vertex)|
 |[CODE](Transformer#code) |[LINK](Transformer#link)|[EDGE](Transformer#edge)|[SKIP](Transformer#skip) |
-|[LOG](Transformer#log)|[BLOCK](Transformer#block) | |
+|[LOG](Transformer#log)|[BLOCK](Transformer#block) | [COMMAND](Transformer#command)|
 
 
 ### CSV
@@ -258,4 +258,27 @@ Simply log current value:
 }
 ```
 
+### Command
+Executes a command.
+
+- Component name: **command**
+- Supported inputs types: [**ODocument**]
+- Output: **ODocument**
+
+#### Syntax
+| Parameter | Description | Type | Mandatory | Default value |
+|-----------|-------------|------|-----------|-----------|
+|language|Command language. Available are: sql (default) and gremlin|string|false|sql|
+|command|Command to execute|string|true|-|
+
+
+#### Example
+```json
+{
+  "command" : {
+    "command" : "select from E where id = ${edgeid}",
+    "output" : "edge"
+  }
+}
+```
 -----
