@@ -121,4 +121,5 @@ There are also special variables used by ETL process:
 | Variable | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 |verbose|Global "verbose" setting. If set to "true" the ETL process dumps more information to the console output. Useful to debug a ETL process.|boolean|false|false|
+|maxRetries|Maximum number of retries in case the loader raises a ONeedRetryException: concurrent modification of the same records|integer|false|10|
 |parallel|Executes pipelines in parallel by using all the available cores|boolean|false|false|
