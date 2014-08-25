@@ -37,6 +37,7 @@ With this example we want to import a database that contains Blog posts in the f
 To import them into OrientDB we'd need 2 ETL processes.
 ### Importing of Authors
 
+```json
 {
   "config": {
     "verbose": true
@@ -58,9 +59,11 @@ To import them into OrientDB we'd need 2 ETL processes.
     }
   }
 }
+```
 
 ### Importing of Posts
 
+```json
 {
   "config": {
     "verbose": true
@@ -85,5 +88,6 @@ To import them into OrientDB we'd need 2 ETL processes.
     }
   }
 }
+```
 
 Note the edge configuration has the direction as "in", that means starts from the Author and finishes to Post.
