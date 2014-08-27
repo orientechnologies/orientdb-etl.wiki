@@ -6,10 +6,13 @@
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[row](Extractor#row)|[jdbc](Extractor#jdbc)|[json](Extractor#json) | |
+|[row](Extractor.md#row)|[jdbc](Extractor.md#jdbc)|[json](Extractor.md#json) | |
 
 ### row
 Extracts content row by row.
+
+#### Context
+Row extractor puts the `$row` variable in the context with the current row number starting from 0.
 
 - Component name: **row**
 - Output class: [**String**]
