@@ -11,11 +11,12 @@
 ### row
 Extracts content row by row.
 
+- Component name: **row**
+- Output class: [**String**]
+
 #### Context
 Row extractor puts the `$row` variable in the context with the current row number starting from 0.
 
-- Component name: **row**
-- Output class: [**String**]
 
 #### Syntax
 | Parameter | Description | Type | Mandatory | Default value |
