@@ -41,7 +41,7 @@ Example:
 ```json
 {
   "config": {
-    "verbose": true,
+    "log": "debug",
     "fileDirectory": "/temp/databases/dbpedia_csv/",
     "fileName": "Person.csv.gz"
   },
@@ -98,8 +98,10 @@ All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can
 }
 ````
 
-## Verbose setting
-Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), supports the "verbose" setting. If set to "true" they display more information on execution. Example:
+## Log setting
+Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), supports the `log` setting. Log can be one of the following values (case insensitive): `[NONE, ERROR, INFO, DEBUG]`. By default is `INFO`.
+
+Set the log level to `DEBUG` to display more information on execution. Remember that logging slows down execution, so use it only for development and debug purpose. Example:
 
 ```json
 { "http": {
@@ -108,7 +110,7 @@ Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), suppor
     "headers": {
       "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36"
     },
-    "verbose": true
+    "log": "DEBUG"
   }
 }
 ```
@@ -120,6 +122,6 @@ There are also special variables used by ETL process:
 
 | Variable | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
-|verbose|Global "verbose" setting. If set to "true" the ETL process dumps more information to the console output. Useful to debug a ETL process.|boolean|false|false|
+|log|Global "log" setting. Accepted values: `[NONE, ERROR, INFO, DEBUG]`. Useful to debug a ETL process or single component.|string|false|INFO|
 |maxRetries|Maximum number of retries in case the loader raises a ONeedRetryException: concurrent modification of the same records|integer|false|10|
 |parallel|Executes pipelines in parallel by using all the available cores|boolean|false|false|
