@@ -6,7 +6,7 @@
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[file](Source#file)|[input](Source#input)|[http](Source#http)| |
+|[file](Source.md#file)|[input](Source.md#input)|[http](Source.md#http)| |
 
 ### File
 Represents a source file where to start reading. Files can be text files or compressed with tar.gz.
