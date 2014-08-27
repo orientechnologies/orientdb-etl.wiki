@@ -6,7 +6,7 @@
 
 |  |  |  |  |
 |-----|-----|-----|-----|
-|[Output](Loader#output)|[OrientDB](Loader#orientdb)| | |
+|[Output](Loader.md#output)|[OrientDB](Loader.md#orientdb)| | |
 
 -----
 
