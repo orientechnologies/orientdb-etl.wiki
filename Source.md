@@ -1,6 +1,6 @@
 # ETL - Sources
 
-**Source** components represent the source where to extract the content. Source is optional, some [Extractor](Extractor) like JDBCExtractor works without a source.
+**Source** components represent the source where to extract the content. Source is optional, some [Extractor](Extractor.md) like JDBCExtractor works without a source.
 
 ## Available Sources
 
