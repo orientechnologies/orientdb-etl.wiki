@@ -1,6 +1,8 @@
 # ETL
 
-**Users should read the [Official Documentation](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Introduction.html). This wiki contains the source of documentation for editors only (links are broken if you read from GitHub)**
+**Users should read the [Official Documentation](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Introduction.html). This wiki contains the source of documentation for editors only (links are broken if you read from GitHub).**
+
+---
 
 The OrientDB-ETL module is an amazing tool to move data from and to OrientDB by executing an [ETL process](http://en.wikipedia.org/wiki/Extract,_transform,_load). It's super easy to use. OrientDB ETL is based on the following principles:
 - one [configuration file](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Configuration-File.html) in [JSON](http://en.wikipedia.org/wiki/JSON) format
