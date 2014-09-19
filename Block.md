@@ -46,7 +46,7 @@ Execute a snippet of code in any of the JVM supported languages. Default is Java
 ```
 
 ### Console
-Execute commands invoking the [OrientDB Console](https://github.com/orientechnologies/orientdb/wiki/Console-Commands).
+Execute commands invoking the [OrientDB Console](../orientdb.wiki/Console-Commands).
 
 - Component name: **console**
 
