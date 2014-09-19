@@ -5,11 +5,11 @@ One of the most important OrientDB-ETL module features is the simplicity to conf
 The Configuration file is divided in the following sections:
 - **config**, to manage all the settings and context's variables used by any component of the process
 - **source**, to manage the source to process
-- **begin**, as a list of [Blocks](Block) to execute in order. This section is executed when the process begins
-- **extractor**, contains the [Extractor](Extractor) configuration
-- **transformers**, contains the list of [Transformers](Transformer) configuration to execute in pipeline
-- **loader**, contains the [Loader](Loader) configuration
-- **end**, as a list of [Blocks](Block) to execute in order. This section is executed when the process is finished
+- **begin**, as a list of [Blocks](Block.md) to execute in order. This section is executed when the process begins
+- **extractor**, contains the [Extractor](Extractor.md) configuration
+- **transformers**, contains the list of [Transformers](Transformer.md) configuration to execute in pipeline
+- **loader**, contains the [Loader](Loader.md) configuration
+- **end**, as a list of [Blocks](Block.md) to execute in order. This section is executed when the process is finished
 
 ## Syntax
 ```
@@ -81,7 +81,7 @@ Example:
 - to execute an expression using OrientDB SQL, use `={<expression>}`, example: `={eval('3 * 5')}`
 
 ## Conditional execution
-All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can be executed only if a condition is true by using the **if** conditional expression using the [OrientDB SQL syntax](https://github.com/orientechnologies/orientdb/wiki/SQL-Where). Example:
+All executable blocks, like [Transformers](Transformer.md) and [Blocks](Block.md), can be executed only if a condition is true by using the **if** conditional expression using the [OrientDB SQL syntax](../orientdb.wiki/SQL-Where). Example:
 
 ```json
 { "let": {
@@ -99,7 +99,7 @@ All executable blocks, like [Transformers](Transformer) and [Blocks](Block), can
 ````
 
 ## Log setting
-Most of the blocks, like [Transformers](Transformer) and [Blocks](Block), supports the `log` setting. Log can be one of the following values (case insensitive): `[NONE, ERROR, INFO, DEBUG]`. By default is `INFO`.
+Most of the blocks, like [Transformers](Transformer.md) and [Blocks](Block.md), supports the `log` setting. Log can be one of the following values (case insensitive): `[NONE, ERROR, INFO, DEBUG]`. By default is `INFO`.
 
 Set the log level to `DEBUG` to display more information on execution. Remember that logging slows down execution, so use it only for development and debug purpose. Example:
 
