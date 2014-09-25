@@ -17,7 +17,7 @@ Features:
   },
   "begin": [
    { "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} },
-   { "let": { "name": "$className", "value": "$fileName.substring( 0, $fileName.indexOf(".") )"} }
+   { "let": { "name": "$className", "value": "$fileName.substring( 0, $fileName.indexOf('.') )"} }
   ],
   "source" : {
     "file": { "path": "$filePath", "lock" : true }
