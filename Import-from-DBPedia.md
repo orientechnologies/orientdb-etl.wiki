@@ -11,7 +11,7 @@ Features:
 ```json
 {
   "config": {
-    "verbose": true,
+    "log": "debug",
     "fileDirectory": "/temp/databases/dbpedia_csv/",
     "fileName": "Person.csv.gz"
   },
