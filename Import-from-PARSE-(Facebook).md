@@ -60,9 +60,11 @@ Notes:
  - `objectIf` as target objectId
 - Parse has ACL at record level, like [OrientDB](http://www.orientechnologies.com/docs/last/orientdb.wiki/Security.html#record-level-security).
 
-In order to import a PARSE file, you need to create the ETL configuration using JSON as Extractor. Example:
+In order to import a PARSE file, you need to create the ETL configuration using JSON as Extractor.
 
-## Configuration
+## Example
+In this example we're going to import the file extracted from Parse containing all the records of `user` class. Note the creation of class `User` in OrientDB that extends `V` (Base Vertex class). We created an index against property `User.objectId` to use the same ID as for Parse. If you execute this ETL importing multiple time, the record in OrientDB will be updated thanks to the `merge`.
+
 ```json
 {
   "config": {
