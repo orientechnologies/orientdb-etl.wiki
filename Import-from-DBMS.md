@@ -40,7 +40,7 @@ To import them into OrientDB we'd need 2 ETL processes.
 ```json
 {
   "config": {
-    "verbose": true
+    "log": "debug"
   },
   "extractor" : {
     "jdbc": { "driver": "com.mysql.jdbc.Driver",
@@ -66,7 +66,7 @@ To import them into OrientDB we'd need 2 ETL processes.
 ```json
 {
   "config": {
-    "verbose": true
+    "log": "debug"
   },
   "extractor" : {
     "jdbc": { "driver": "com.mysql.jdbc.Driver",
