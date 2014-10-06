@@ -8,7 +8,7 @@ With the configuration below all the records from the table "Client" are importe
 ```json
 {
   "config": {
-    "verbose": true
+    "log": "debug"
   },
   "extractor" : {
     "jdbc": { "driver": "com.mysql.jdbc.Driver",
