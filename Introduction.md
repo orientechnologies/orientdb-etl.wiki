@@ -50,4 +50,4 @@ $ ./oetl.sh config-dbpedia.json
 Examples:
 - [Import DBPedia](Import-from-DBPedia.md)
 - [Import from a DBMS](Import-from-DBMS.md)
-
+- [Import from Parse (Facebook)](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Import-from-PARSE-(Facebook).html)
