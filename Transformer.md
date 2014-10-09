@@ -5,9 +5,8 @@ Before the execution, the `$input` variable is always assigned, so you can get a
 
 ## Available Transformers
 
-|  |  |  |  |
-|-----|-----|-----|-----|
 |[CSV](Transformer.md#csv)|[FIELD](Transformer.md#field)|[MERGE](Transformer.md#merge)|[VERTEX](Transformer.md#vertex)|
+|-----|-----|-----|-----|
 |[CODE](Transformer.md#code) |[LINK](Transformer.md#link)|[EDGE](Transformer.md#edge)|[SKIP](Transformer.md#skip) |
 |[LOG](Transformer.md#log)|[BLOCK](Transformer.md#block) | [COMMAND](Transformer.md#command)|
 
@@ -159,7 +158,10 @@ Skip the current record if name is null:
 
 
 ### CODE
-Executes a snippet of code in any of the JVM supported languages. Default is Javascript. Last object in the code is returned as output.
+Executes a snippet of code in any of the JVM supported languages. Default is Javascript. Last object in the code is returned as output. In the execution context are bound the following variables:
+- `input` with the input object received
+- `record` with the record extracted from input object when is possible. In case the input object is a Vertex/Edge, the underlying ODocument is assigned to the variable
+
 
 - Component name: **code**
 - Supported inputs types: [**Object**]
