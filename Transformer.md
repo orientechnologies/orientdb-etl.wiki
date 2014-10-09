@@ -14,6 +14,7 @@ Before the execution, the `$input` variable is always assigned, so you can get a
 ### CSV
 Converts a String in a Document parsing it as CSV.
 
+Component description.
 - Component name: **csv**
 - Supported inputs types: [**String**]
 - Output: **ODocument**
@@ -41,6 +42,7 @@ Transforms a row in CSV (as ODocument), using comma as separator, considering "N
 ## FIELD
 Execute a SQL transformation against a field.
 
+Component description.
 - Component name: **vertex**
 - Supported inputs types: [**ODocument**]
 - Output: **ODocument**
@@ -76,6 +78,7 @@ Assigns to the "name" field the last part of a path:
 ### MERGE
 Merges input ODocument with another one, loaded by a lookup. Lookup can be a lookup against an index or a SELECT query.
 
+Component description.
 - Component name: **merge**
 - Supported inputs types: [**ODocument**, **OrientVertex**]
 - Output: **ODocument**
@@ -97,6 +100,7 @@ Merges current record against the record returned by the lookup on index "V.URI"
 ### VERTEX
 Transforms a ODocument in a OrientVertex.
 
+Component description.
 - Component name: **vertex**
 - Supported inputs types: [**ODocument**, **OrientVertex**]
 - Output: **OrientVertex**
@@ -116,6 +120,7 @@ Transform the ODocument in a Vertex setting as class the value of "$className" v
 ### EDGE
 Transform a JOIN value in one or more EDGEs between current vertex and all the vertices returned by the lookup. Lookup can be a lookup against an index or a SELECT query.
 
+Component description.
 - Component name: **EDGE**
 - Supported inputs types: [**ODocument**, **OrientVertex**]
 - Output: **OrientVertex**
@@ -140,6 +145,7 @@ Creates an EDGE from the current vertex, with class "Parent", to all the vertice
 ### SKIP
 Skip an execution in pipeline if the condition in "expression" field is true.
 
+Component description.
 - Component name: **skip**
 - Supported inputs types: [**ODocument**, **OrientVertex**]
 - Output: same type as input
@@ -162,7 +168,7 @@ Executes a snippet of code in any of the JVM supported languages. Default is Jav
 - `input` with the input object received
 - `record` with the record extracted from input object when is possible. In case the input object is a Vertex/Edge, the underlying ODocument is assigned to the variable
 
-
+Component description.
 - Component name: **code**
 - Supported inputs types: [**Object**]
 - Output: **Object**
@@ -186,6 +192,7 @@ Displays current record and returns the parent.
 ### LINK
 Transform a JOIN value in LINK in current record with the result of the lookup. Lookup can be a lookup against an index or a SELECT query.
 
+Component description.
 - Component name: **link**
 - Supported inputs types: [**ODocument**, **OrientVertex**]
 - Output: **ODocument**
@@ -212,6 +219,7 @@ Transform a JOIN value in LINK in current record (set as "parent" of type LINK) 
 ### LOG
 Logs the input object to System.out.
 
+Component description.
 - Component name: **log**
 - Supported inputs types: [**Any**]
 - Output: **Any**
@@ -238,6 +246,7 @@ Log current value with "-> " as prefix:
 ### Block
 Executes a [Block](Block) as transformation step.
 
+Component description.
 - Component name: **block**
 - Supported inputs types: [**Any**]
 - Output: **Any**
@@ -263,6 +272,7 @@ Simply log current value:
 ### Command
 Executes a command.
 
+Component description.
 - Component name: **command**
 - Supported inputs types: [**ODocument**]
 - Output: **ODocument**
