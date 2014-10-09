@@ -4,9 +4,8 @@
 
 ## Available Blocks
 
-|  |  |  |  |
-|-----|-----|-----|-----|
 |[let](Block.md#row)|[code](Block.md#code)|[console](Block.md#console) | |
+|-----|-----|-----|-----|
 
 ### let
 Assigns variable in the ETL process context.
@@ -17,13 +16,20 @@ Assigns variable in the ETL process context.
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 |name|Variable name. Any $ prefix is ignored|string|true|-|
-|value|Value to assign|any|true|-|
+|value|Fixed value to assign|any|false|-|
+|expression|Expression in OrientDB SQL language, to evaluate and assign|string|false|-|
 
 #### Example
+Assign a value to the variable:
+
+```json
+{ "let": { "name": "$filePath",  "value": "/temp/myfile"} }
+```
+
 Concats the $fileName variable to $fileDirectory to create the new variable $filePath:
 
 ```json
-{ "let": { "name": "$filePath",  "value": "$fileDirectory.append( $fileName )"} }
+{ "let": { "name": "$filePath",  "expression": "$fileDirectory.append( $fileName )"} }
 ```
 
 ### code
