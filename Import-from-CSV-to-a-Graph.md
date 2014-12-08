@@ -95,6 +95,8 @@ Below 2 files containing the ETL to import Posts and Comments separately.
 }
 ```
 
+The Loader contains all the information to connect to a OrientDB database. We have used plocal because it's faster, but if you have a OrientDB server up & running, use "remote:" instead. Note the classes and indexes declared in Loader. As soon as the Loader is configured, the classes and indexes are created if not exist. We have created the index on Post.id field to assure there are no duplicated and the lookup when we'll create the edges (see below) will be fast enough.
+
 ### comments.json ETL file
 ```json
 {
@@ -125,6 +127,8 @@ Below 2 files containing the ETL to import Posts and Comments separately.
   }
 }
 ```
+
+This file is similar to the previous one, but the Edge transformer does the job. Since the link found in CSV is opposite direction (Comment->Post), while we want to model directly (Post->Comment), we used the direction "in" (default is always "out").
 
 ## (3) Run the ETL processing
 Now let the ETL to run by executing both in sequence. Open a shell under the OrientDB home directory, and execute the following steps:
