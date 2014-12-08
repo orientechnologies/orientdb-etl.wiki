@@ -42,15 +42,12 @@ In OrientDB, the Graph model uses [Edges](Tutorial-Working-with-graphs.md) to ma
 Class POST ->* (collection of edges) Class COMMENT
 ```
 ## (1) Export to CSV
-If you're using a RDBMS or any other source, export your data in CSV format. ETL is able to parse also JSON and directly RDBMS through JDBC drivers. However for the sake of simplicity in this example we're going to use CSV as source format.
+If you're using a RDBMS or any other source, export your data in [CSV](Transformer.md#csv) format. ETL is able to parse also [JSON](Extractor.md#json) and directly RDBMS through [JDBC](Extractor.md#jdbc) drivers. However for the sake of simplicity in this example we're going to use [CSV](Transformer.md#csv) as source format.
 
 Consider having 2 CSV files:
-- **posts.csv** file, containing all the posts
-- **comments.csv** file, containing all the comments, with the relationship to the commented post
-
-### Example of CSV file content
-
 #### File posts.csv
+**posts.csv** file, containing all the posts
+
 ```
 id,title
 10,NoSQL movement
@@ -58,6 +55,7 @@ id,title
 ```
 
 #### File comments.csv
+**comments.csv** file, containing all the comments, with the relationship to the commented post
 ```
 id,postId,text
 0,10,First
@@ -81,7 +79,19 @@ Below 2 files containing the ETL to import Posts and Comments separately.
     { "csv": {} },
     { "vertex": { "class": "Post" } }
   ],
-  "loader": { "orientdb": { "dbURL": "plocal:/temp/databases/crm", "dbType": "graph" } }
+  "loader": {
+    "orientdb": {
+       "dbURL": "plocal:/temp/databases/blog",
+       "dbType": "graph",
+       "classes": [
+         {"name": "Post", "extends": "V"},
+         {"name": "Comment", "extends": "V"},
+         {"name": "HasComments", "extends": "E"}
+       ], "indexes": [
+         {"class":"Post", "fields":["id:integer"], "type":"UNIQUE" }
+       ]
+    }
+  }
 }
 ```
 
@@ -93,12 +103,25 @@ Below 2 files containing the ETL to import Posts and Comments separately.
   "transformers": [
     { "csv": {} },
     { "vertex": { "class": "Comment" } },
-    { "edge": { "class": "Commented",
+    { "edge": { "class": "HasComments",
                 "joinFieldName": "postId",
                 "lookup": "Post.id"
             }
         }
   ],
-  "loader": { "orientdb": { "dbURL": "plocal:/temp/databases/crm", "dbType": "graph" } }
+  "loader": {
+    "orientdb": {
+       "dbURL": "plocal:/temp/databases/blog",
+       "dbType": "graph",
+       "classes": [
+         {"name": "Post", "extends": "V"},
+         {"name": "Comment", "extends": "V"},
+         {"name": "HasComments", "extends": "E"}
+       ], "indexes": [
+         {"class":"Post", "fields":["id:integer"], "type":"UNIQUE" }
+       ]
+    }
+  }
 }
 ```
+
