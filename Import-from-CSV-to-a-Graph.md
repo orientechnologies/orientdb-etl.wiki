@@ -136,3 +136,39 @@ $ ./oetl.sh comment.json
 ```
 
 Once both script finished the execution you'll have your Blog imported in OrientDB as a Graph!
+
+## (4) Check the database
+Open the database under OrientDB console and execute the following commands to check the import is ok:
+```
+$ ./console.sh
+
+OrientDB console v.2.0-SNAPSHOT (build 2565) www.orientechnologies.com
+Type 'help' to display all the supported commands.
+Installing extensions for GREMLIN language v.2.6.0
+
+orientdb> connect plocal:/temp/databases/blog admin admin
+
+Connecting to database [plocal:/temp/databases/blog] with user 'admin'...OK
+
+orientdb {db=blog}> select expand( out() ) from Post where id = 10
+
+----+-----+-------+----+------+-------+--------------
+#   |@RID |@CLASS |id  |postId|text   |in_HasComments
+----+-----+-------+----+------+-------+--------------
+0   |#12:0|Comment|0   |10    |First  |[size=1]
+1   |#12:1|Comment|1   |10    |Second |[size=1]
+2   |#12:2|Comment|21  |10    |Another|[size=1]
+----+-----+-------+----+------+-------+--------------
+
+3 item(s) found. Query executed in 0.002 sec(s).
+orientdb {db=blog}> select expand( out() ) from Post where id = 20
+
+----+-----+-------+----+------+------------+--------------
+#   |@RID |@CLASS |id  |postId|text        |in_HasComments
+----+-----+-------+----+------+------------+--------------
+0   |#12:3|Comment|41  |20    |First again |[size=1]
+1   |#12:4|Comment|82  |20    |Second Again|[size=1]
+----+-----+-------+----+------+------------+--------------
+
+2 item(s) found. Query executed in 0.001 sec(s).
+```
