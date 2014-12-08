@@ -70,7 +70,7 @@ OrientDB ETL tool requires only a JSON file to describe the ETL process as [Extr
 
 Below 2 files containing the ETL to import Posts and Comments separately.
 
-### Post.json ETL file
+### post.json ETL file
 ```json
 {
   "source": { "file": { "path": "/temp/datasets/posts.csv" } },
@@ -95,7 +95,7 @@ Below 2 files containing the ETL to import Posts and Comments separately.
 }
 ```
 
-### Comments.json ETL file
+### comments.json ETL file
 ```json
 {
   "source": { "file": { "path": "/temp/datasets/comments.csv" } },
@@ -105,7 +105,8 @@ Below 2 files containing the ETL to import Posts and Comments separately.
     { "vertex": { "class": "Comment" } },
     { "edge": { "class": "HasComments",
                 "joinFieldName": "postId",
-                "lookup": "Post.id"
+                "lookup": "Post.id",
+                "direction": "in"
             }
         }
   ],
@@ -125,3 +126,13 @@ Below 2 files containing the ETL to import Posts and Comments separately.
 }
 ```
 
+## (3) Run the ETL processing
+Now let the ETL to run by executing both in sequence. Open a shell under the OrientDB home directory, and execute the following steps:
+
+```
+$ cd bin
+$ ./oetl.sh post.json
+$ ./oetl.sh comment.json
+```
+
+Once both script finished the execution you'll have your Blog imported in OrientDB as a Graph!
