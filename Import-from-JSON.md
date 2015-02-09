@@ -21,6 +21,13 @@ This is the input file stored in `/tmp/database.json` file:
 ]
 ```
 
+Note that `friends` and `enemies` represents a relationship with nodes of the same type. They are under form of array if IDs. This is what we need:
+- Use the Vertex class "Account" to store nodes
+- Use the Edge classes "Friend" and "Enemy" to connect vertices
+- Merge and Lookups will be on `id` property of Account class that will be unique
+- In case the connected friend hasn't been inserted yet, create it ("unresolvedLinkAction": "CREATE")
+- To speed up lookups, an unique has index will be created on `Account.it`
+
 And this pipeline (log is at `debug` level to show all the messages):
 
 ```json
@@ -62,7 +69,7 @@ And this pipeline (log is at `debug` level to show all the messages):
       "wal": false,
       "batchCommit": 1000,
       "dbType": "graph",
-      "classes": [{"name": "Account", "extends":"V"}, {"name": 'Friend', "extends":"E"}, {"name": 'Enemy', "extends":"E"}],
+      "classes": [{"name": "Account", "extends":"V"}, {"name": "Friend", "extends":"E"}, {"name": 'Enemy', "extends":"E"}],
       "indexes": [{"class":"Account", "fields":["id:integer"], "type":"UNIQUE_HASH_INDEX" }]
     }
   }
