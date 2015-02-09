@@ -148,4 +148,4 @@ END ETL PROCESSOR
 
 Once ready, let's open the database with Studio and this is the result:
 
-![](www.orientechnologies.com/images/etl_imported_json.png)
+![](http://www.orientechnologies.com/images/etl_imported_json.png)
