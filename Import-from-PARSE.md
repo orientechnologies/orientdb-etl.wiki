@@ -100,3 +100,5 @@ In this example we're going to import the file extracted from Parse containing a
 }
 
 ```
+
+Look also at - [Import from JSON](Import-from-JSON.md).
