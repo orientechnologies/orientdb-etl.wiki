@@ -7,16 +7,16 @@ This is the input file stored in `/tmp/database.json` file:
 ```json
 [
  {
-  name: "Joe",
-  id: 1,
-  friends: [2,4,5],
-  enemies: [6]
+  "name": "Joe",
+  "id": 1,
+  "friends": [2,4,5],
+  "enemies": [6]
  },
  {
-  name: "Suzie",
-  id: 2,
-  friends: [1,4,6],
-  enemies: [5,2]
+  "name": "Suzie",
+  "id": 2,
+  "friends": [1,4,6],
+  "enemies": [5,2]
  }
 ]
 ```
