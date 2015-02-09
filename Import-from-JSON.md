@@ -25,50 +25,57 @@ And this pipeline (log is at `debug` level to show all the messages):
 
 ```json
 {
-  config: {
-    log: "debug",
-    parallel: false
+  "config": {
+    "log": "debug"
   },
-  source : {
-    file: { path: "/tmp/database.json", lock : true }
+  "source" : {
+    "file": { "path": "/tmp/database.json" }
   },
-  extractor : {
-    json: {}
+  "extractor" : {
+    "json": {}
   },
-  transformers : [
-    { merge: { joinFieldName:"id", lookup:"Account.id" } },
-    { vertex: { class: "Account"} },
-    { edge: {
+  "transformers" : [
+    { "merge": { "joinFieldName": "id", "lookup": "Account.id" } },
+    { "vertex": { "class": "Account"} },
+    { "edge": {
       "class": "Friend",
       "joinFieldName": "friends",
       "lookup": "Account.id",
       "unresolvedLinkAction": "CREATE"
     } },
-    { edge: {
+    { "edge": {
       "class": "Enemy",
       "joinFieldName": "enemies",
       "lookup": "Account.id",
       "unresolvedLinkAction": "CREATE"
     } }
   ],
-  loader : {
-    orientdb: {
-      dbURL: "plocal:/tmp/databases/db",
-      dbUser: "admin",
-      dbPassword: "admin",
-      dbAutoDropIfExists: true,
-      dbAutoCreate: true,
-      standardElementConstraints: false,
-      tx: false,
-      wal: false,
-      batchCommit: 1000,
-      dbType: "graph",
-      classes: [{name: 'Account', extends:"V"}, {name: 'Friend', extends:"E"}, {name: 'Enemy', extends:"E"}],
-      indexes: [{class:"Account", fields:["id:integer"], type:"UNIQUE_HASH_INDEX" }]
+  "loader" : {
+    "orientdb": {
+      "dbURL": "plocal:/tmp/databases/db",
+      "dbUser": "admin",
+      "dbPassword": "admin",
+      "dbAutoDropIfExists": true,
+      "dbAutoCreate": true,
+      "standardElementConstraints": false,
+      "tx": false,
+      "wal": false,
+      "batchCommit": 1000,
+      "dbType: "graph",
+      "classes": [{name: 'Account', extends:"V"}, {name: 'Friend', extends:"E"}, {name: 'Enemy', extends:"E"}],
+      "indexes": [{class:"Account", fields:["id:integer"], type:"UNIQUE_HASH_INDEX" }]
     }
   }
 }
 ```
+
+Note also the setting
+
+```
+      "standardElementConstraints": false,
+```
+
+In OrientDB Loader to allow importing the property "id". Without this option the Blueprints standard would reject it because "id" is a reserved name.
 
 By executing the ETL process this is the output:
 
