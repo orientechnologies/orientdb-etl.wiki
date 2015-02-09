@@ -61,9 +61,9 @@ And this pipeline (log is at `debug` level to show all the messages):
       "tx": false,
       "wal": false,
       "batchCommit": 1000,
-      "dbType: "graph",
-      "classes": [{name: 'Account', extends:"V"}, {name: 'Friend', extends:"E"}, {name: 'Enemy', extends:"E"}],
-      "indexes": [{class:"Account", fields:["id:integer"], type:"UNIQUE_HASH_INDEX" }]
+      "dbType": "graph",
+      "classes": [{"name": "Account", "extends":"V"}, {"name": 'Friend', "extends":"E"}, {"name": 'Enemy', "extends":"E"}],
+      "indexes": [{"class":"Account", "fields":["id:integer"], "type":"UNIQUE_HASH_INDEX" }]
     }
   }
 }
