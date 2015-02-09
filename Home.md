@@ -53,6 +53,7 @@ $ ./oetl.sh config-dbpedia.json
 
 Examples:
 - [Import from CSV to a Graph](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Import-from-CSV-to-a-Graph.html)
+- [Import from JSON](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Import-from-JSON.md)
 - [Import DBPedia](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Import-from-DBPedia.html)
 - [Import from a DBMS](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Import-from-DBMS.html)
 - [Import from Parse (Facebook)](http://www.orientechnologies.com/docs/last/orientdb-etl.wiki/Import-from-PARSE.html)
