@@ -52,7 +52,9 @@ Component description.
 |-----------|-------------|------|-----------|-----------|
 |fieldName|Document's field name to assign|string|true|-|
 |expression|Expression to evaluate. You can use [OrientDB SQL syntax](https://github.com/orientechnologies/orientdb/wiki/SQL-Where#syntax)|string|true|-|
-
+|value|Value to set. If the value is taken or computed at run-time, use `expression` instead|any|false|-|
+|operation|Operation to execute against the field: set, remove. Default is set|string|false|set|
+|save|Save the vertex/edge/document right after the setting of the field|boolean|false|false|
 #### Examples
 Transforms the field 'class' into the ODocument's class by prefixing it with '_':
 
@@ -73,6 +75,16 @@ Assigns to the "name" field the last part of a path:
       "expression": "path.substring( eval( '$current.path.lastIndexOf(\"/\") + 1') )" }
 ```
 
+Assign a fixed value:
+```json
+{ "field": { "fieldName": "counter", "value": 0} }
+```
+
+Rename a field from 'salary' to 'remuneration':
+```json
+{ "field": { "fieldName": "remuneration", "expression": "salary"} },
+{ "field": { "fieldName": "salary", "operation": "remove"} }
+```
 -----
 
 ### MERGE
