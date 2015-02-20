@@ -121,11 +121,12 @@ Component description.
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 |class|Vertex class name to assign|string|false|V|
+|skipDuplicates|Vertices with duplicate keys are skipped|boolean|false|false|
 
 #### Example
 Transform the ODocument in a Vertex setting as class the value of "$className" variable:
 ```json
-{ "vertex": { "class": "$className"} }
+{ "vertex": { "class": "$className", "skipDuplicates": true } }
 ```
 -----
 
