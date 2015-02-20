@@ -121,7 +121,7 @@ Component description.
 | Parameter | Description | Type | Mandatory | Default value |
 |-----------|-------------|------|-----------|-----------|
 |class|Vertex class name to assign|string|false|V|
-|skipDuplicates|Vertices with duplicate keys are skipped|boolean|false|false|
+|skipDuplicates|Vertices with duplicate keys are skipped. If `skipDuplicates:true` and a UNIQUE constraint is defined on vertices ETL will ignore it with no exceptions. Available v. 2.1|boolean|false|false|
 
 #### Example
 Transform the ODocument in a Vertex setting as class the value of "$className" variable:
